@@ -1,0 +1,222 @@
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    border-left-color: #FF0000;
+  }
+  50% {
+    border-left-color: #FF8C00;
+  }
+  100% {
+    border-left-color: #FF0000;
+  }
+}
+
+.task-item {
+  background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-left: 6px solid #FF4500;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  animation: slideIn 0.4s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.task-item:hover::before {
+  opacity: 1;
+}
+
+.task-item:hover {
+  border-left-width: 10px;
+  animation: gradient-shift 2s ease infinite;
+  box-shadow: 0 8px 24px rgba(255, 69, 0, 0.25);
+  transform: translateY(-6px) scale(1.02);
+}
+
+.task-item.done {
+  opacity: 0.9;
+  background: linear-gradient(135deg, #ffe8e8 0%, #fff4e6 100%);
+  border-left-color: #FF8C00;
+  border-left-width: 6px;
+}
+
+.task-item.done:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-left-width: 8px;
+  box-shadow: 0 8px 24px rgba(255, 140, 0, 0.2);
+}
+
+.task-header-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.task-checkbox {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  accent-color: #FF4500;
+}
+
+.task-checkbox:hover {
+  transform: scale(1.15);
+  filter: hue-rotate(45deg);
+}
+
+.task-title {
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #FF0000 0%, #FF8C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.task-item:hover .task-title {
+  transform: translateX(6px);
+  background: linear-gradient(135deg, #FF4500 0%, #FF8C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: #666;
+  background: none;
+  -webkit-text-fill-color: #4caf50;
+}
+
+.task-description {
+  color: #666;
+  font-size: 1rem;
+  margin: 12px 0 16px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.task-item.done .task-description {
+  color: #888;
+}
+
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.task-date {
+  font-size: 0.9rem;
+  color: #999;
+  font-weight: 500;
+}
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-actions button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+.task-actions button:hover::before {
+  left: 100%;
+}
+
+.task-actions button:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-status {
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  color: white;
+}
+
+.btn-status:hover {
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #FF4500 0%, #FF8C00 100%);
+  color: white;
+}
+
+.btn-edit:hover {
+  background: linear-gradient(135deg, #FF6347 0%, #FFA500 100%);
+  filter: brightness(1.2);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #FF0000 0%, #FF4500 100%);
+  color: white;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(135deg, #DC143C 0%, #FF6347 100%);
+  filter: brightness(1.2);
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) translateY(-4px) scale(1.08); }
+  25% { transform: translateX(-8px) translateY(-4px) scale(1.08); }
+  75% { transform: translateX(8px) translateY(-4px) scale(1.08); }
+}
